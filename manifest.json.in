@@ -1,0 +1,70 @@
+{
+  "manifest_version": 1,
+  "id": "frp",
+  "i18n": {
+    "default": {"name": "frp Client", "description": "Expose OneKVM through a self-hosted frp server without opening inbound ports."},
+    "zh": {"name": "frp 客户端", "description": "通过自建 frp 服务端暴露 OneKVM，无需在本机开放入站端口。"},
+    "zh-TW": {"name": "frp 用戶端", "description": "透過自建 frp 伺服器暴露 OneKVM，無需在本機開放入站連接埠。"}
+  },
+  "version": "@VERSION@",
+  "api_version": 2,
+  "architecture": "@ARCH@",
+  "kind": "service",
+  "author": "OneKVM",
+  "homepage": "https://github.com/onekvm/onekvm-extension-frp",
+  "entrypoint": "bin/onekvm-frp-controller",
+  "permissions": ["network"],
+  "capabilities": [],
+  "services": [{
+    "id": "frpc",
+    "i18n": {
+      "default": {"name": "frp client", "description": "Outbound frpc tunnel to a remote frps instance."},
+      "zh": {"name": "frp 客户端", "description": "连到远端 frps 的出站隧道。"},
+      "zh-TW": {"name": "frp 用戶端", "description": "連到遠端 frps 的出站隧道。"}
+    }
+  }],
+  "icon": {"source": "lucide", "name": "cable"},
+  "page": {"title": "frp Client", "renderer": "vue", "entrypoint": "web/page.js", "icon": {"source": "lucide", "name": "cable"}},
+  "controller": {"runtime": "executable", "entrypoint": "bin/onekvm-frp-controller", "arguments": ["--controller"], "timeout_seconds": 5},
+  "methods": {"status": {}},
+  "settings_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["service_enabled", "server_addr", "server_port", "token", "transport", "tls_enable", "proxies_json"],
+    "properties": {
+      "service_enabled": {
+        "type": "boolean", "title": "frp client", "default": true,
+        "i18n": {"default": "frp client", "zh": "frp 客户端", "zh-TW": "frp 用戶端"}
+      },
+      "server_addr": {
+        "type": "string", "format": "address", "title": "frps address", "default": "", "maxLength": 253,
+        "i18n": {"default": "frps address", "zh": "frps 地址", "zh-TW": "frps 位址"}
+      },
+      "server_port": {
+        "type": "integer", "title": "frps port", "default": 7000, "minimum": 1, "maximum": 65535,
+        "i18n": {"default": "frps port", "zh": "frps 端口", "zh-TW": "frps 連接埠"}
+      },
+      "token": {
+        "type": "string", "format": "password", "title": "Authentication token", "default": "", "maxLength": 4096,
+        "i18n": {"default": "Authentication token", "zh": "认证令牌", "zh-TW": "驗證權杖"}
+      },
+      "transport": {
+        "type": "string", "title": "Transport", "default": "tcp",
+        "enum": ["tcp", "kcp", "quic", "websocket", "wss"],
+        "i18n": {"default": "Transport", "zh": "传输协议", "zh-TW": "傳輸協定"}
+      },
+      "tls_enable": {
+        "type": "boolean", "title": "Encrypt control connection", "default": true,
+        "i18n": {"default": "Encrypt control connection", "zh": "加密控制连接", "zh-TW": "加密控制連線"}
+      },
+      "proxies_json": {
+        "type": "string", "title": "Proxies", "default": "[{\"name\":\"onekvm-https\",\"type\":\"tcp\",\"local_ip\":\"127.0.0.1\",\"local_port\":443,\"remote_port\":8443}]", "maxLength": 4096,
+        "i18n": {"default": "Proxies", "zh": "代理列表", "zh-TW": "代理清單"}
+      }
+    }
+  },
+  "secret_fields": ["/token"],
+  "memory_budget": "24M",
+  "resource_limits": {"memory_max": "48M", "cpu_quota": "40%", "tasks_max": 64, "limit_nofile": 1024},
+  "healthcheck": {"type": "exec", "command": ["bin/onekvm-frp-controller", "--health"], "timeout_seconds": 5}
+}
