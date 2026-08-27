@@ -56,7 +56,9 @@
         proxies.value.length <= 16 && proxies.value.every((proxy) => namePattern.test(proxy.name) &&
           proxy.local_ip.length > 0 && proxy.local_ip.length <= 253 &&
           Number.isInteger(proxy.local_port) && proxy.local_port >= 1 && proxy.local_port <= 65535 &&
-          Number.isInteger(proxy.remote_port) && proxy.remote_port >= 0 && proxy.remote_port <= 65535))
+          Number.isInteger(proxy.remote_port) && proxy.remote_port >= 0 && proxy.remote_port <= 65535 &&
+          ((proxy.type !== 'tcp' && proxy.type !== 'udp') || proxy.remote_port >= 1) &&
+          ((proxy.type !== 'http' && proxy.type !== 'https') || proxy.custom_domains.trim().length > 0)))
 
       const unregister = props.host.registerSettings({
         dirty,

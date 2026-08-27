@@ -196,6 +196,12 @@ bool ParseProxies(const std::string &input, std::vector<Proxy> &proxies,
       error = "tcp and udp proxies require remote_port";
       return false;
     }
+    if ((proxy.type == "http" || proxy.type == "https") &&
+        proxy.custom_domains.empty()) {
+      json_object_put(root);
+      error = "http and https proxies require custom_domains";
+      return false;
+    }
     proxies.push_back(std::move(proxy));
   }
   json_object_put(root);
