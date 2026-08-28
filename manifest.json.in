@@ -2,9 +2,9 @@
   "manifest_version": 1,
   "id": "frp",
   "i18n": {
-    "default": {"name": "frp Client", "description": "Expose OneKVM through a self-hosted frp server without opening inbound ports."},
-    "zh": {"name": "frp 客户端", "description": "通过自建 frp 服务端暴露 OneKVM，无需在本机开放入站端口。"},
-    "zh-TW": {"name": "frp 用戶端", "description": "透過自建 frp 伺服器暴露 OneKVM，無需在本機開放入站連接埠。"}
+    "default": {"name": "frp", "description": "Intranet penetration with a self-hosted frps."},
+    "zh": {"name": "frp", "description": "通过自建 frp 做内网穿透。"},
+    "zh-TW": {"name": "frp", "description": "透過自建 frp 做內網穿透。"}
   },
   "version": "@VERSION@",
   "api_version": 2,
@@ -23,8 +23,8 @@
       "zh-TW": {"name": "frp 用戶端", "description": "連到遠端 frps 的出站隧道。"}
     }
   }],
-  "icon": {"source": "lucide", "name": "cable"},
-  "page": {"title": "frp Client", "renderer": "vue", "entrypoint": "web/page.js", "icon": {"source": "lucide", "name": "cable"}},
+  "icon": {"source": "custom", "path": "web/logo.svg"},
+  "page": {"title": "frp", "renderer": "vue", "entrypoint": "web/page.js", "icon": {"source": "custom", "path": "web/logo.svg"}},
   "controller": {"runtime": "executable", "entrypoint": "bin/onekvm-frp-controller", "arguments": ["--controller"], "timeout_seconds": 5},
   "methods": {"status": {}},
   "settings_schema": {
