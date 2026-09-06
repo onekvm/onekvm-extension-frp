@@ -39,14 +39,16 @@ ONEKVM_EXTENSION_ID = "frp"
 ONEKVM_EXTENSION_API_VERSION = "2"
 ONEKVM_EXTENSION_MANIFEST_TEMPLATE = "${S}/manifest.json.in"
 
-PACKAGES = "${PN}-dbg ${PN}-runtime ${PN}"
+PACKAGES = "${PN}-dbg frpc ${PN}"
 FILES:${PN} = "\
     ${ONEKVM_EXTENSION_ROOT}/bin/onekvm-frp-controller \
     ${ONEKVM_EXTENSION_ROOT}/manifest.json \
     ${ONEKVM_EXTENSION_ROOT}/web \
 "
-FILES:${PN}-runtime = "${ONEKVM_EXTENSION_ROOT}/bin/frpc"
-RDEPENDS:${PN} += "${PN}-runtime (= ${EXTENDPKGV})"
+FILES:frpc = "${ONEKVM_EXTENSION_ROOT}/bin/frpc"
+RDEPENDS:${PN} += "frpc"
+RREPLACES:frpc += "${PN}-runtime (<= 1.0.0-r0)"
+RCONFLICTS:frpc += "${PN}-runtime (<= 1.0.0-r0)"
 
 do_compile() {
     install -d ${B}/bin
