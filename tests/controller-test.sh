@@ -45,10 +45,21 @@ chmod 0755 "$test_root/bin/frpc"
 ONEKVM_EXTENSION_CONFIG="$test_root/config" \
 ONEKVM_EXTENSION_DATA="$test_root/data" \
 ONEKVM_EXTENSION_SOCKET="$test_root/sockets" \
+ONEKVM_FRPC="$test_root/bin/frpc" \
     "$test_root/bin/onekvm-frp-controller" --run
 grep -Fxq -- "-c" "$test_root/data/frpc-arguments"
 grep -q 'serverAddr = "frps.example.com"' "$test_root/data/frpc.toml"
 grep -q 'tokenSource' "$test_root/data/frpc.toml"
+config_output=$(printf '%s' '{"event":"invoke","extension_id":"frp","enabled":true,"method":"config","request":null}' | run_controller)
+printf '%s' "$config_output" | grep -q '"filename":"frpc.toml"'
+printf '%s' "$config_output" | grep -q 'serverAddr = \\"frps.example.com\\"'
+printf '%s\n' '{"service_enabled":true,"server_addr":"frps.example.com","server_port":7000,"token":"secret","transport":"tcp","tls_enable":true,"proxies_json":"[]","use_custom_config":true,"custom_config":"serverAddr = \"custom.example\"\nserverPort = 7000\n"}' >"$test_root/config/config.json"
+ONEKVM_EXTENSION_CONFIG="$test_root/config" \
+ONEKVM_EXTENSION_DATA="$test_root/data" \
+ONEKVM_EXTENSION_SOCKET="$test_root/sockets" \
+ONEKVM_FRPC="$test_root/bin/frpc" \
+    "$test_root/bin/onekvm-frp-controller" --run
+grep -q 'serverAddr = "custom.example"' "$test_root/data/frpc.toml"
 grep -Fxq 'secret' "$test_root/data/token"
 [ "$(stat -c '%a' "$test_root/data/frpc.toml")" = 600 ]
 [ "$(stat -c '%a' "$test_root/data/token")" = 600 ]

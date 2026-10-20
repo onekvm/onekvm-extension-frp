@@ -42,6 +42,8 @@ struct Settings {
   bool tls_enable = true;
   std::string proxies_json = std::string(kDefaultProxies);
   std::vector<Proxy> proxies;
+  bool use_custom_config = false;
+  std::string custom_config;
 };
 
 std::string EnvironmentPath(const char *name, std::string_view fallback) {
@@ -253,12 +255,15 @@ bool LoadSettings(bool allow_missing, Settings &settings, std::string &error) {
       OptionalString(root, "token", settings.token) &&
       OptionalString(root, "transport", settings.transport) &&
       OptionalBool(root, "tls_enable", settings.tls_enable) &&
-      OptionalString(root, "proxies_json", settings.proxies_json);
+      OptionalString(root, "proxies_json", settings.proxies_json) &&
+      OptionalBool(root, "use_custom_config", settings.use_custom_config) &&
+      OptionalString(root, "custom_config", settings.custom_config);
   json_object_put(root);
   if (!valid || settings.server_addr.size() > 253 ||
       settings.server_port < 1 || settings.server_port > 65535 ||
       settings.token.size() > 4096 || !ValidTransport(settings.transport) ||
-      settings.proxies_json.size() > 4096) {
+      settings.proxies_json.size() > 4096 ||
+      settings.custom_config.size() > 4096) {
     error = "invalid frp settings";
     return false;
   }
@@ -266,18 +271,18 @@ bool LoadSettings(bool allow_missing, Settings &settings, std::string &error) {
 }
 
 bool Ready(const Settings &settings) {
-  return settings.service_enabled && !settings.server_addr.empty() &&
-         !settings.token.empty() && !settings.proxies.empty();
+  if (!settings.service_enabled)
+    return false;
+  if (settings.use_custom_config)
+    return !settings.custom_config.empty();
+  return !settings.server_addr.empty() && !settings.token.empty() &&
+         !settings.proxies.empty();
 }
 
 std::string Executable(std::string_view name) {
-  std::vector<char> buffer(4096);
-  const ssize_t length =
-      readlink("/proc/self/exe", buffer.data(), buffer.size() - 1);
-  if (length <= 0)
-    return "bin/" + std::string(name);
-  buffer[static_cast<std::size_t>(length)] = '\0';
-  return (std::filesystem::path(buffer.data()).parent_path() / name).string();
+  if (name == "frpc")
+    return EnvironmentPath("ONEKVM_FRPC", "/usr/bin/frpc");
+  return std::string(name);
 }
 
 [[noreturn]] void Exec(std::vector<std::string> arguments) {
@@ -382,6 +387,13 @@ std::string RenderConfig(const Settings &settings, const std::string &token_path
   return output;
 }
 
+std::string EffectiveConfig(const Settings &settings,
+                            const std::string &token_path) {
+  if (settings.use_custom_config)
+    return settings.custom_config;
+  return RenderConfig(settings, token_path);
+}
+
 void PrintPlan(json_object *response, bool start) {
   json_object *plan = json_object_new_object();
   json_object *actions = json_object_new_array();
@@ -450,6 +462,8 @@ void PrintStatus(const Settings &settings) {
                          json_object_new_string(settings.transport.c_str()));
   json_object_object_add(response, "tlsEnable",
                          json_object_new_boolean(settings.tls_enable));
+  json_object_object_add(response, "useCustomConfig",
+                         json_object_new_boolean(settings.use_custom_config));
   json_object_object_add(response, "proxyCount",
                          json_object_new_int(static_cast<int>(settings.proxies.size())));
   json_object *proxies = json_object_new_array();
@@ -471,6 +485,25 @@ void PrintStatus(const Settings &settings) {
     json_object_array_add(proxies, item);
   }
   json_object_object_add(response, "proxies", proxies);
+  json_object *plan = json_object_new_object();
+  json_object_object_add(plan, "actions", json_object_new_array());
+  json_object_object_add(plan, "response", response);
+  std::cout << json_object_to_json_string_ext(plan, JSON_C_TO_STRING_PLAIN)
+            << '\n'
+            << std::flush;
+  json_object_put(plan);
+}
+
+void PrintConfig(const Settings &settings) {
+  const std::string content =
+      EffectiveConfig(settings, DataPath() + "/token");
+  json_object *response = json_object_new_object();
+  json_object_object_add(response, "filename",
+                         json_object_new_string("frpc.toml"));
+  json_object_object_add(response, "content",
+                         json_object_new_string(content.c_str()));
+  json_object_object_add(response, "custom",
+                         json_object_new_boolean(settings.use_custom_config));
   json_object *plan = json_object_new_object();
   json_object_object_add(plan, "actions", json_object_new_array());
   json_object_object_add(plan, "response", response);
@@ -513,14 +546,17 @@ bool Controller(std::string &error) {
     const std::string method =
         method_valid ? json_object_get_string(method_value) : "";
     json_object_put(root);
-    if (method != "status") {
+    if (method != "status" && method != "config") {
       error = "unknown public method " + method;
       return false;
     }
     Settings settings;
     if (!LoadSettings(true, settings, error))
       return false;
-    PrintStatus(settings);
+    if (method == "config")
+      PrintConfig(settings);
+    else
+      PrintStatus(settings);
     return true;
   }
   json_object_put(root);
@@ -565,8 +601,10 @@ int Run(std::string &error) {
   }
   const std::string token_path = data + "/token";
   const std::string config_path = data + "/frpc.toml";
-  if (!WriteSecret(token_path, settings.token, error) ||
-      !WriteSecret(config_path, RenderConfig(settings, token_path), error))
+  if (!settings.token.empty() &&
+      !WriteSecret(token_path, settings.token, error))
+    return 1;
+  if (!WriteSecret(config_path, EffectiveConfig(settings, token_path), error))
     return 1;
   Exec({Executable("frpc"), "-c", config_path});
 }
