@@ -22,8 +22,8 @@ This extension is a client only. Run `frps` on a VPS that has a public IP.
 ## Install and enable
 
 ```sh
-onekvm-plugin-manager enable frp
-onekvm-plugin-manager disable frp
+onekvm-extension enable frp
+onekvm-extension disable frp
 ```
 
 ## License

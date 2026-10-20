@@ -21,8 +21,8 @@
 ## 安装与启用
 
 ```sh
-onekvm-plugin-manager enable frp
-onekvm-plugin-manager disable frp
+onekvm-extension enable frp
+onekvm-extension disable frp
 ```
 
 ## 许可证
