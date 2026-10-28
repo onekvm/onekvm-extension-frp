@@ -4,17 +4,17 @@
 # Do not modify it by hand, as the contents will be replaced when
 # running the update-modules task.
 
-LICENSE += "& Apache-2.0 & BSD-2-Clause & BSD-3-Clause & MIT"
+LICENSE += "& Apache-2.0 & BSD-2-Clause & BSD-3-Clause & MIT & Unknown"
 
 LIC_FILES_CHKSUM += "\
-    file://pkg/mod/github.com/!azure/go-ntlmssp@v0.1.0/LICENSE;md5=7f7cc56311d298677f304d0ffce374d8;spdx=MIT \
+    file://pkg/mod/github.com/!azure/go-ntlmssp@v0.1.1/LICENSE;md5=7f7cc56311d298677f304d0ffce374d8;spdx=MIT \
     file://pkg/mod/github.com/armon/go-socks5@v0.0.0-20160902184237-e75332964ef5/LICENSE;md5=cb04212e101fbbd028f325e04ad45778;spdx=MIT \
     file://pkg/mod/github.com/coreos/go-oidc/v3@v3.18.0/LICENSE;md5=d2794c0df5b907fdace235a619d80314;spdx=Apache-2.0 \
     file://pkg/mod/github.com/fatedier/golib@v0.8.2/LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e;spdx=Apache-2.0 \
-    file://pkg/mod/github.com/fatedier/yamux@v0.0.0-20250825093530-d0154be01cd6/LICENSE;md5=4fb1de3449662e9252530414c87ed011;spdx=Unknown \
+    file://pkg/mod/github.com/fatedier/yamux@v0.2.0/LICENSE;md5=97cfbd22a0fc0cff1fe2f53dac5c47aa;spdx=Unknown \
     file://pkg/mod/github.com/go-jose/go-jose/v4@v4.1.4/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
-    file://pkg/mod/github.com/go-jose/go-jose/v4@v4.1.4/json/LICENSE;md5=591778525c869cdde0ab5a1bf283cd81;spdx=Unknown \
-    file://pkg/mod/github.com/golang/snappy@v0.0.4/LICENSE;md5=b8b79c7d4cda128290b98c6a21f9aac6;spdx=Unknown \
+    file://pkg/mod/github.com/go-jose/go-jose/v4@v4.1.4/json/LICENSE;md5=591778525c869cdde0ab5a1bf283cd81;spdx=BSD-3-Clause \
+    file://pkg/mod/github.com/golang/snappy@v0.0.4/LICENSE;md5=b8b79c7d4cda128290b98c6a21f9aac6;spdx=BSD-3-Clause \
     file://pkg/mod/github.com/gorilla/mux@v1.8.1/LICENSE;md5=c30eee78985cf2584cded5f89ba3d787;spdx=Unknown \
     file://pkg/mod/github.com/klauspost/cpuid/v2@v2.2.6/LICENSE;md5=00d6f962401947482d082858f7ba2ff3;spdx=MIT \
     file://pkg/mod/github.com/klauspost/reedsolomon@v1.12.0/LICENSE;md5=45459e5778af49955ff94660f7f3e3ee;spdx=MIT \
@@ -30,22 +30,22 @@ LIC_FILES_CHKSUM += "\
     file://pkg/mod/github.com/templexxx/cpu@v0.1.1/LICENSE;md5=bae61b1c684545e541d5266ffdb7af87;spdx=Unknown \
     file://pkg/mod/github.com/templexxx/xorsimd@v0.4.3/LICENSE;md5=bbc40da51e7a6c1167c252013783af73;spdx=MIT \
     file://pkg/mod/github.com/tjfoc/gmsm@v1.4.1/LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e;spdx=Apache-2.0 \
-    file://pkg/mod/github.com/vishvananda/netlink@v1.3.0/LICENSE;md5=2ade771c7d7211af507864e8dd520529;spdx=Unknown \
-    file://pkg/mod/github.com/vishvananda/netns@v0.0.4/LICENSE;md5=2ade771c7d7211af507864e8dd520529;spdx=Unknown \
+    file://pkg/mod/github.com/vishvananda/netlink@v1.3.0/LICENSE;md5=2ade771c7d7211af507864e8dd520529;spdx=Apache-2.0 \
+    file://pkg/mod/github.com/vishvananda/netns@v0.0.4/LICENSE;md5=2ade771c7d7211af507864e8dd520529;spdx=Apache-2.0 \
     file://pkg/mod/github.com/xtaci/kcp-go/v5@v5.6.13/LICENSE;md5=17aba9d6be101cb278fd12d2d63ce5ee;spdx=MIT \
-    file://pkg/mod/golang.org/x/crypto@v0.54.0/LICENSE;md5=7998cb338f82d15c0eff93b7004d272a;spdx=BSD-3-Clause \
-    file://pkg/mod/golang.org/x/net@v0.56.0/LICENSE;md5=7998cb338f82d15c0eff93b7004d272a;spdx=BSD-3-Clause \
+    file://pkg/mod/golang.org/x/crypto@v0.56.0/LICENSE;md5=7998cb338f82d15c0eff93b7004d272a;spdx=BSD-3-Clause \
+    file://pkg/mod/golang.org/x/net@v0.57.0/LICENSE;md5=7998cb338f82d15c0eff93b7004d272a;spdx=BSD-3-Clause \
     file://pkg/mod/golang.org/x/oauth2@v0.36.0/LICENSE;md5=7998cb338f82d15c0eff93b7004d272a;spdx=BSD-3-Clause \
     file://pkg/mod/golang.org/x/sync@v0.22.0/LICENSE;md5=7998cb338f82d15c0eff93b7004d272a;spdx=BSD-3-Clause \
     file://pkg/mod/golang.org/x/sys@v0.47.0/LICENSE;md5=7998cb338f82d15c0eff93b7004d272a;spdx=BSD-3-Clause \
-    file://pkg/mod/golang.org/x/text@v0.40.0/LICENSE;md5=7998cb338f82d15c0eff93b7004d272a;spdx=BSD-3-Clause \
+    file://pkg/mod/golang.org/x/text@v0.41.0/LICENSE;md5=7998cb338f82d15c0eff93b7004d272a;spdx=BSD-3-Clause \
     file://pkg/mod/golang.org/x/time@v0.10.0/LICENSE;md5=7998cb338f82d15c0eff93b7004d272a;spdx=BSD-3-Clause \
     file://pkg/mod/golang.zx2c4.com/wireguard@v0.0.0-20231211153847-12269c276173/LICENSE;md5=995598bc9de2b4c987c2cb87fc24f341;spdx=MIT \
     file://pkg/mod/gopkg.in/ini.v1@v1.67.0/LICENSE;md5=4e2a8d8f9935d6a766a5879a77ddc24d;spdx=Apache-2.0 \
     file://pkg/mod/gopkg.in/yaml.v2@v2.4.0/LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e;spdx=Apache-2.0 \
     file://pkg/mod/k8s.io/apimachinery@v0.28.8/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
     file://pkg/mod/k8s.io/utils@v0.0.0-20230406110748-d93618cff8a2/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
-    file://pkg/mod/k8s.io/utils@v0.0.0-20230406110748-d93618cff8a2/internal/third_party/forked/golang/LICENSE;md5=591778525c869cdde0ab5a1bf283cd81;spdx=Unknown \
+    file://pkg/mod/k8s.io/utils@v0.0.0-20230406110748-d93618cff8a2/internal/third_party/forked/golang/LICENSE;md5=591778525c869cdde0ab5a1bf283cd81;spdx=BSD-3-Clause \
     file://pkg/mod/sigs.k8s.io/json@v0.0.0-20221116044647-bc3834ca7abd/LICENSE;md5=545d3f23616dee7495323aeb0b098df3;spdx=Unknown \
     file://pkg/mod/sigs.k8s.io/yaml@v1.3.0/LICENSE;md5=0ceb9ff3b27d3a8cf451ca3785d73c71;spdx=MIT \
 "

@@ -2,7 +2,7 @@ SUMMARY = "OneKVM frp client service extension"
 HOMEPAGE = "https://github.com/onekvm/onekvm-extension-frp"
 LICENSE = "GPL-3.0-only"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=1ebbd3e34237af26da5dc08a4e440464"
-PR = "r4"
+PR = "r5"
 
 ONEKVM_COMPONENT_GIT_URI ??= "git://github.com/onekvm/onekvm-extension-frp.git;protocol=https;branch=main"
 ONEKVM_COMPONENT_SRCREV ??= ""
@@ -18,7 +18,7 @@ ONEKVM_EXTENSION_API_VERSION = "2"
 ONEKVM_EXTENSION_MANIFEST_TEMPLATE = "${S}/manifest.json.in"
 
 # frpc is a separate recipe. externalsrc on this tree must not skip its fetch.
-RDEPENDS:${PN} += "frpc"
+RDEPENDS:${PN} += "frpc (>= 1.0.0-r4)"
 
 do_configure[noexec] = "1"
 
