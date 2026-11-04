@@ -30,7 +30,7 @@
   "settings_schema": {
     "type": "object",
     "additionalProperties": false,
-    "required": ["service_enabled", "server_addr", "server_port", "token", "transport", "tls_enable", "proxies_json"],
+    "required": ["service_enabled", "server_port", "transport", "tls_enable", "proxies_json"],
     "properties": {
       "service_enabled": {
         "type": "boolean", "title": "frp client", "default": true,
