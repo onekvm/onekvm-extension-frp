@@ -57,7 +57,10 @@ std::string ConfigPath() {
          "/config.json";
 }
 
-std::string DataPath() {
+std::string GeneratedConfigDirectory() {
+  const auto sockets = EnvironmentPath("ONEKVM_EXTENSION_SOCKET", "");
+  if (!sockets.empty())
+    return sockets + "/generated";
   return EnvironmentPath("ONEKVM_EXTENSION_DATA",
                          "/data/onekvm/extensions/frp");
 }
@@ -565,7 +568,7 @@ void PrintStatus(const Settings &settings) {
 
 void PrintConfig(const Settings &settings) {
   const std::string content =
-      EffectiveConfig(settings, DataPath() + "/token");
+      EffectiveConfig(settings, GeneratedConfigDirectory() + "/token");
   json_object *response = json_object_new_object();
   json_object_object_add(response, "filename",
                          json_object_new_string("frpc.toml"));
@@ -651,7 +654,7 @@ bool Controller(std::string &error) {
     return true;
   }
   if (event == "enable" || event == "config_changed") {
-    const auto data = DataPath();
+    const auto data = GeneratedConfigDirectory();
     if (!PrepareDirectory(data, 0750, error) ||
         !PrepareConfig(settings, data, error))
       return false;
@@ -671,7 +674,7 @@ int Run(std::string &error) {
     error = "frp client is not configured";
     return 1;
   }
-  const std::string data = DataPath();
+  const std::string data = GeneratedConfigDirectory();
   if (!PrepareDirectory(data, 0750, error))
     return 1;
   if (!PrepareConfig(settings, data, error))
